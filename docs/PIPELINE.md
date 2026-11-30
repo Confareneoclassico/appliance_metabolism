@@ -382,7 +382,8 @@ whose knee is at 4. Stage 06 now prints the WCSS curve of every stratum and
 marks a fallback value in the log.
 
 Country cluster figure. `pipeline/plot_country_cluster_profiles.py` draws the
-mean profiles of the clusters of every country (Figure S2 of the manuscript)
+mean profiles of the clusters of every country (Figure S10 of the Supporting
+Information of the revised manuscript)
 from `stratified_cluster_mean_profiles.csv` alone, so it needs no microdata
 (the published copy of that file was withdrawn in version 1.0.1, Section
 3.14, and the figure is drawn from the copy in `processed/`).
@@ -721,7 +722,7 @@ those of its Supporting Information.
 | Mean power and daily energy (2.7) | `pipeline/cluster_summary.csv` (size-weighted mean of `avg_daily_energy_wh`) | 99 W, 2.38 kWh |
 | Diarist coincidence (2.8) | `pipeline/same_activity_by_diarists.csv`, `activity_combination_counts.csv`, `shared_activities_frequency.csv` | mean 70.4% over 84,351 household-days, 68.7 to 90.1% by number of diarists; 89.8, 7.8 and 2.4% of the shared pairs; sleep 4.05 million, television 0.85 million, eating 0.57 million |
 | Principal components (3.2) | `pipeline/run_log_extract.txt`; `checks/pca_summary.txt` | 91 components at 95% (68 to 106 in the stratified solutions), 40 and 66 at 80 and 90%; first five 8.23, 7.22, 4.91, 4.61 and 3.95% |
-| Elbow, knee and fallbacks (3.3, 4.1, S9.4, Figure S10) | `pipeline/run_log_extract.txt`; `pipeline/stratified_cluster_mean_profiles.csv` (`k`, `k_selection`) | WCSS 24.8 to 18.5 million; knee at K = 8; fallback K = 4 in 16 of the 47 stratified solutions |
+| Elbow, knee and fallbacks (3.3, 4.1, S9.4, Figure S8) | `pipeline/run_log_extract.txt`; `pipeline/stratified_cluster_mean_profiles.csv` (`k`, `k_selection`) | WCSS 24.8 to 18.5 million; knee at K = 8; fallback K = 4 in 16 of the 47 stratified solutions |
 | Small clusters reported with the largest of their solution (3.4, 4.3) | `pipeline/stratified_cluster_mean_profiles.csv` (`n_small_clusters_merged`) | 45 of the 233 stratified clusters |
 | Tests withheld or flagged (3.4) | `pipeline/consolidated_chi2_stats.csv` (`Publication_Class`) | 3 withheld (household income, Serbia), 5 flagged |
 | Global clusters: sizes, energy, peaks, modal categories (4.1, Table 4) | `pipeline/cluster_summary.csv` | 8 clusters of 53 to 114,663 household-days |
@@ -735,7 +736,7 @@ those of its Supporting Information.
 | Sample-coincident and mean daily peaks by country and day type (4.2, Table 6, Figure 2) | `pipeline/mean_profiles_country_daytype.csv`, `peak_power_daytype_comparison.csv` | rise in 15 of 15 countries, median 18.5% |
 | The same households on both day types (4.2, S9.1) | `checks/paired_daytype_comparison.csv`, `paired_daytype_comparison_ddv1.csv` | 57,850 households in 12 countries; 22.8% (20.7 to 25.1) pooled |
 | Countries: K, energy, peaks and their times (4.3, Figure 3) | `pipeline/country_comparison_summary.csv`, `country_daytype_combined_summary.csv` | |
-| Recurring profile shapes in the national solutions (5.1, Figure S12) | `pipeline/stratified_cluster_mean_profiles.csv` | |
+| Recurring profile shapes in the national solutions (5.1, Figure S10) | `pipeline/stratified_cluster_mean_profiles.csv` | |
 | Associations with the background variables (4.4, Tables 8 and 9) | `pipeline/consolidated_chi2_stats.csv` (Chi-squared, plain V); `checks/driver_robustness.csv`, `driver_summary.csv` (corrected V, household intervals, one household-day per household, missing answers as a category, number of diarists, number of adults within each number of diarists) | number of adults 0.177 (0.172 to 0.181) on the global solution |
 | Outputs over the runs and percentiles of the canonical run (4.5, Table 10) | `gsa/results/summary.csv`; `gsa/share/gsa_outputs.csv` | |
 | Total, first-order and OT indices, seeds (4.5, Figure 4, S5, S6) | `gsa/results/totals.csv`, `indices.csv`, `seeds.csv` | |

@@ -22,6 +22,13 @@ microdata for the reviewers (`tools/`) and their aggregate results.
 - `docs/PIPELINE.md` Section 5 maps the new claims of the manuscript to files and follows its
   numbering of 30 November 2026.
 
+### Changed (30 November 2026, Supporting Information)
+
+- `gsa/tables.py`: `tab_distributions.tex` (Table S3) gives the moments and the shape of every
+  output over the runs, without the canonical value, its percentile, the median and the 5th to
+  95th percentile, which Table 10 of the manuscript gives. No number changes.
+- `docs/PIPELINE.md` follows the numbering of the shortened Supporting Information.
+
 ### Changed (26 November 2026, release)
 
 - `outputs/` holds the results of version 1.1.0 instead of those of the run of 14 October 2026
