@@ -8,6 +8,20 @@ Drivers and Robustness"): the corrections of the audit of November 2026, the
 global sensitivity analysis (`gsa/`, `docs/GSA.md`), the checks on the
 microdata for the reviewers (`tools/`) and their aggregate results.
 
+### Added (30 November 2026, findings over the runs)
+
+- `tools/findings_over_runs.py` reads the archived mean profiles of the 4,096 runs by country and
+  day type and writes `outputs/gsa/results/findings_over_runs.csv`: the share of runs in which
+  each country peaks at midday or in the late afternoon or evening (by level of lighting), the
+  rise of the sample-coincident peak from working to non-working days by country and the number
+  of countries in which it rises, the move of the peak between the day types, and the
+  evening-to-midday ratio of Belgium beside Y11 with its first-order indices. It checks that it
+  reproduces Y3 and Y11 (`tests/test_findings_over_runs.py`).
+- `gsa/figures.py`: the panels of `fig_drivers.pdf` follow the order of the outputs (Y1, Y3, Y5,
+  Y6, Y7, Y9 and Y10). No number changes.
+- `docs/PIPELINE.md` Section 5 maps the new claims of the manuscript to files and follows its
+  numbering of 30 November 2026.
+
 ### Changed (26 November 2026, release)
 
 - `outputs/` holds the results of version 1.1.0 instead of those of the run of 14 October 2026
