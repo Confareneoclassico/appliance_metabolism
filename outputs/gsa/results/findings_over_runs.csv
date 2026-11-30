@@ -1,0 +1,194 @@
+section,country,measure,value
+peak time,BE,"share midday, all runs",0.6709
+peak time,BE,"share late, all runs",0.3291
+peak time,BE,"share midday, lighting below 50 W",0.9311
+peak time,BE,"share late, lighting below 50 W",0.0689
+peak time,BE,"share midday, lighting 50 W or more",0.5408
+peak time,BE,"share late, lighting 50 W or more",0.4592
+peak time,EE,"share midday, all runs",0.0068
+peak time,EE,"share late, all runs",0.9929
+peak time,EE,"share midday, lighting below 50 W",0.0205
+peak time,EE,"share late, lighting below 50 W",0.9788
+peak time,EE,"share midday, lighting 50 W or more",0.0000
+peak time,EE,"share late, lighting 50 W or more",1.0000
+peak time,EL,"share midday, all runs",0.8643
+peak time,EL,"share late, all runs",0.1353
+peak time,EL,"share midday, lighting below 50 W",0.9963
+peak time,EL,"share late, lighting below 50 W",0.0022
+peak time,EL,"share midday, lighting 50 W or more",0.7982
+peak time,EL,"share late, lighting 50 W or more",0.2018
+peak time,ES,"share midday, all runs",0.6638
+peak time,ES,"share late, all runs",0.3362
+peak time,ES,"share midday, lighting below 50 W",0.9802
+peak time,ES,"share late, lighting below 50 W",0.0198
+peak time,ES,"share midday, lighting 50 W or more",0.5057
+peak time,ES,"share late, lighting 50 W or more",0.4943
+peak time,FI,"share midday, all runs",0.0747
+peak time,FI,"share late, all runs",0.9253
+peak time,FI,"share midday, lighting below 50 W",0.2073
+peak time,FI,"share late, lighting below 50 W",0.7927
+peak time,FI,"share midday, lighting 50 W or more",0.0084
+peak time,FI,"share late, lighting 50 W or more",0.9916
+peak time,FR,"share midday, all runs",0.3630
+peak time,FR,"share late, all runs",0.6335
+peak time,FR,"share midday, lighting below 50 W",0.6498
+peak time,FR,"share late, lighting below 50 W",0.3458
+peak time,FR,"share midday, lighting 50 W or more",0.2197
+peak time,FR,"share late, lighting 50 W or more",0.7774
+peak time,HU,"share midday, all runs",0.7278
+peak time,HU,"share late, all runs",0.2722
+peak time,HU,"share midday, lighting below 50 W",0.9590
+peak time,HU,"share late, lighting below 50 W",0.0410
+peak time,HU,"share midday, lighting 50 W or more",0.6122
+peak time,HU,"share late, lighting 50 W or more",0.3878
+peak time,IT,"share midday, all runs",0.1431
+peak time,IT,"share late, all runs",0.8018
+peak time,IT,"share midday, lighting below 50 W",0.2425
+peak time,IT,"share late, lighting below 50 W",0.6769
+peak time,IT,"share midday, lighting 50 W or more",0.0934
+peak time,IT,"share late, lighting 50 W or more",0.8642
+peak time,LU,"share midday, all runs",0.1338
+peak time,LU,"share late, all runs",0.8662
+peak time,LU,"share midday, lighting below 50 W",0.2337
+peak time,LU,"share late, lighting below 50 W",0.7663
+peak time,LU,"share midday, lighting 50 W or more",0.0839
+peak time,LU,"share late, lighting 50 W or more",0.9161
+peak time,NL,"share midday, all runs",0.0000
+peak time,NL,"share late, all runs",1.0000
+peak time,NL,"share midday, lighting below 50 W",0.0000
+peak time,NL,"share late, lighting below 50 W",1.0000
+peak time,NL,"share midday, lighting 50 W or more",0.0000
+peak time,NL,"share late, lighting 50 W or more",1.0000
+peak time,NO,"share midday, all runs",0.0000
+peak time,NO,"share late, all runs",1.0000
+peak time,NO,"share midday, lighting below 50 W",0.0000
+peak time,NO,"share late, lighting below 50 W",1.0000
+peak time,NO,"share midday, lighting 50 W or more",0.0000
+peak time,NO,"share late, lighting 50 W or more",1.0000
+peak time,PL,"share midday, all runs",0.7134
+peak time,PL,"share late, all runs",0.2866
+peak time,PL,"share midday, lighting below 50 W",0.9480
+peak time,PL,"share late, lighting below 50 W",0.0520
+peak time,PL,"share midday, lighting 50 W or more",0.5961
+peak time,PL,"share late, lighting 50 W or more",0.4039
+peak time,RO,"share midday, all runs",0.2266
+peak time,RO,"share late, all runs",0.7734
+peak time,RO,"share midday, lighting below 50 W",0.4689
+peak time,RO,"share late, lighting below 50 W",0.5311
+peak time,RO,"share midday, lighting 50 W or more",0.1055
+peak time,RO,"share late, lighting 50 W or more",0.8945
+peak time,RS,"share midday, all runs",0.5986
+peak time,RS,"share late, all runs",0.4014
+peak time,RS,"share midday, lighting below 50 W",0.9355
+peak time,RS,"share late, lighting below 50 W",0.0645
+peak time,RS,"share midday, lighting 50 W or more",0.4302
+peak time,RS,"share late, lighting 50 W or more",0.5698
+peak time,UK,"share midday, all runs",0.0022
+peak time,UK,"share late, all runs",0.9978
+peak time,UK,"share midday, lighting below 50 W",0.0066
+peak time,UK,"share late, lighting below 50 W",0.9934
+peak time,UK,"share midday, lighting 50 W or more",0.0000
+peak time,UK,"share late, lighting 50 W or more",1.0000
+peak time,"EE, NL, NO, UK",share of runs whose median peak time is later than that of the others,0.9399
+peak time,"EE, NL, NO, UK","peak time, percentile 5 (minutes after midnight)",1030.0000
+peak time,"EE, NL, NO, UK","peak time, percentile 50 (minutes after midnight)",1120.0000
+peak time,"EE, NL, NO, UK","peak time, percentile 95 (minutes after midnight)",1300.0000
+day-type rise,BE,median (%),5.4682
+day-type rise,BE,percentile 5 (%),-7.6680
+day-type rise,BE,percentile 95 (%),20.0762
+day-type rise,BE,share of runs with a rise,0.6912
+day-type rise,EE,median (%),-0.2293
+day-type rise,EE,percentile 5 (%),-5.2357
+day-type rise,EE,percentile 95 (%),13.9369
+day-type rise,EE,share of runs with a rise,0.4851
+day-type rise,EL,median (%),13.8898
+day-type rise,EL,percentile 5 (%),-2.7481
+day-type rise,EL,percentile 95 (%),25.9150
+day-type rise,EL,share of runs with a rise,0.9294
+day-type rise,ES,median (%),8.3079
+day-type rise,ES,percentile 5 (%),-8.7140
+day-type rise,ES,percentile 95 (%),17.7361
+day-type rise,ES,share of runs with a rise,0.7917
+day-type rise,FI,median (%),2.1150
+day-type rise,FI,percentile 5 (%),-2.9308
+day-type rise,FI,percentile 95 (%),20.8599
+day-type rise,FI,share of runs with a rise,0.7246
+day-type rise,FR,median (%),2.4099
+day-type rise,FR,percentile 5 (%),-10.3497
+day-type rise,FR,percentile 95 (%),20.8024
+day-type rise,FR,share of runs with a rise,0.5911
+day-type rise,HU,median (%),46.8196
+day-type rise,HU,percentile 5 (%),1.2014
+day-type rise,HU,percentile 95 (%),68.5122
+day-type rise,HU,share of runs with a rise,0.9819
+day-type rise,IT,median (%),-1.2168
+day-type rise,IT,percentile 5 (%),-9.9008
+day-type rise,IT,percentile 95 (%),9.6018
+day-type rise,IT,share of runs with a rise,0.4028
+day-type rise,LU,median (%),10.9344
+day-type rise,LU,percentile 5 (%),-5.9916
+day-type rise,LU,percentile 95 (%),29.0575
+day-type rise,LU,share of runs with a rise,0.7241
+day-type rise,NL,median (%),-0.0498
+day-type rise,NL,percentile 5 (%),-9.3184
+day-type rise,NL,percentile 95 (%),6.7547
+day-type rise,NL,share of runs with a rise,0.4905
+day-type rise,NO,median (%),-2.6766
+day-type rise,NO,percentile 5 (%),-7.2688
+day-type rise,NO,percentile 95 (%),9.0743
+day-type rise,NO,share of runs with a rise,0.2532
+day-type rise,PL,median (%),19.4682
+day-type rise,PL,percentile 5 (%),-4.8865
+day-type rise,PL,percentile 95 (%),35.4809
+day-type rise,PL,share of runs with a rise,0.8342
+day-type rise,RO,median (%),-1.6050
+day-type rise,RO,percentile 5 (%),-10.2525
+day-type rise,RO,percentile 95 (%),10.8072
+day-type rise,RO,share of runs with a rise,0.3469
+day-type rise,RS,median (%),14.5506
+day-type rise,RS,percentile 5 (%),-7.3495
+day-type rise,RS,percentile 95 (%),29.9738
+day-type rise,RS,share of runs with a rise,0.7693
+day-type rise,UK,median (%),1.8664
+day-type rise,UK,percentile 5 (%),-2.2244
+day-type rise,UK,percentile 95 (%),11.5120
+day-type rise,UK,share of runs with a rise,0.7104
+day-type rise,all,"countries with a rise, median, all runs",10.0000
+day-type rise,all,"Y3 median (%), all runs",4.1881
+day-type rise,all,"share of runs with a rise in all 15, all runs",0.0447
+day-type rise,all,"countries with a rise, median, lighting below 15 W",14.0000
+day-type rise,all,"Y3 median (%), lighting below 15 W",11.3470
+day-type rise,all,"share of runs with a rise in all 15, lighting below 15 W",0.1805
+day-type rise,all,"countries with a rise, median, lighting 100 W or more",7.0000
+day-type rise,all,"Y3 median (%), lighting 100 W or more",-0.4755
+day-type rise,all,"share of runs with a rise in all 15, lighting 100 W or more",0.0000
+day-type rise,all,"countries with a rise, percentile 5",3.0000
+day-type rise,all,"countries with a rise, percentile 95",14.0000
+peak move,BE,"share of runs, late on working days and midday on non-working days",0.5627
+peak move,EE,"share of runs, late on working days and midday on non-working days",0.3684
+peak move,FI,"share of runs, late on working days and midday on non-working days",0.3367
+peak move,FR,"share of runs, late on working days and midday on non-working days",0.8120
+peak move,IT,"share of runs, late on working days and midday on non-working days",0.5193
+peak move,LU,"share of runs, late on working days and midday on non-working days",0.6536
+peak move,NL,share of runs peaking after 17:00 on both day types,0.9998
+peak move,UK,share of runs peaking after 17:00 on both day types,0.9602
+peak move,HU,share of runs peaking at midday on both day types,0.5352
+evening/midday,BE,median,0.9422
+evening/midday,BE,percentile 5,0.8135
+evening/midday,BE,percentile 95,1.4574
+evening/midday,BE,share of runs with the evening maximum above the midday one,0.3508
+evening/midday,BE,first-order index of X1,0.1158
+evening/midday,BE,first-order index of X4,0.1670
+evening/midday,BE,first-order index of X15,0.0001
+evening/midday,BE,first-order index of X19,0.2916
+evening/midday,FR,median,1.0002
+evening/midday,FR,percentile 5,0.8119
+evening/midday,FR,percentile 95,1.3220
+evening/midday,FR,share of runs with the evening maximum above the midday one,0.5010
+evening/midday,FR,first-order index of X1,0.0738
+evening/midday,FR,first-order index of X4,0.0778
+evening/midday,FR,first-order index of X15,0.1515
+evening/midday,FR,first-order index of X19,0.3833
+evening/midday,"BE, FR",rank correlation over the runs,0.7148
+evening/midday,BE,measured,1.3459
+evening/midday,FR,measured,1.3127

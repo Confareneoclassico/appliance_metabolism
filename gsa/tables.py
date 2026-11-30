@@ -500,23 +500,24 @@ def ordinal(k):
 
 
 def table_distributions(results):
+    """Moments and shape of every output over the runs. The canonical value, its
+    percentile, the median and the 5th to 95th percentile are in the table of
+    outputs of the paper (Table 10), so they are not repeated here."""
     s = pd.read_csv(results / "summary.csv").set_index("output")
-    body = ("\\toprule\nOutput & Canonical & Median & 5th to 95th & Mean & SD & Skew- & Excess & BC & Spike \\\\\n"
-            " & (percentile) & & percentile & & & ness & kurtosis & & \\\\\n\\midrule\n")
+    body = ("\\toprule\nOutput & Mean & SD & Skewness & Excess kurtosis & BC & Spike \\\\\n\\midrule\n")
     for y in OUTPUTS:
         r = s.loc[y]
         d = 0 if y == "Y6" else 2 if y in ("Y2b", "Y3", "Y4") else 3
         spike = f"{100 * r.mode_share:.0f}\\% at {r['mode']:g}" if r.mode_share > 0.2 else ""
-        body += (f"{y} {SHORT[y]} & {num(r.canonical, d)} ({ordinal(r.canonical_percentile)}) & "
-                 f"{num(r['median'], d)} & "
-                 f"{num(r.p05, d)} to {num(r.p95, d)} & {num(r['mean'], d)} & {num(r.sd, d if d else 1)} & "
+        body += (f"{y} {SHORT[y]} & {num(r['mean'], d)} & {num(r.sd, d if d else 1)} & "
                  f"{num(r.skewness, 2)} & {num(r.excess_kurtosis, 2)} & {num(r.bimodality, 2)} & {spike} \\\\\n")
     body += "\\bottomrule\n"
-    return wrap(body, "Uncertainty analysis: every output over the runs of the sample. Skewness and "
-                "excess kurtosis bias-corrected. BC is the bimodality coefficient of Pfister et al. (2013), "
-                "above 0.555 for a bimodal or strongly skewed distribution. Spike: share of the runs at one "
-                "value, where it exceeds a fifth.", "tab:distributions", "lrrrrrrrrl", size="\\footnotesize",
-                fit=True)
+    return wrap(body, "Uncertainty analysis: moments and shape of every output over the runs of the sample. "
+                "Table 10 of the paper gives the canonical value, its percentile among the runs, the median "
+                "and the 5th to 95th percentile. Skewness and excess kurtosis bias-corrected. BC is the "
+                "bimodality coefficient of Pfister et al. (2013), above 0.555 for a bimodal or strongly "
+                "skewed distribution. Spike: share of the runs at one value, where it exceeds a fifth.",
+                "tab:distributions", "lrrrrrl", size="\\footnotesize")
 
 
 def table_ot_agreement(results):

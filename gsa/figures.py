@@ -493,17 +493,19 @@ def fig_drivers(table, summary, out):
         ax.set_xticklabels(names)
         ax.set_xlim(-0.6, len(levels) - 0.4)
 
+    # Panels in the order of the outputs (Y1, Y3, Y5, Y6, Y7, Y9 and Y10)
     ax = axes[0, 0]
+    ks = sorted(table.X16.unique())
+    by_level(ax, "Y1", "X16", ks, [str(int(k)) for k in ks])
+    canonical(ax, "Y1")
+    ax.set_xlabel("K of the global solution X16")
+    ax.set_title("Y1 Share in the lowest-energy group", loc="left")
+    ax = axes[0, 1]
     ax.scatter(table.X19, table.Y3, s=3, color=BLUE, alpha=0.5, linewidth=0)
     canonical(ax, "Y3")
     ax.axhline(0, color=AXIS, linewidth=0.6)
     ax.set_xlabel("Lighting X19 (W per household while lit)")
     ax.set_title("Y3 Coincident peak, change (%)", loc="left")
-    ax = axes[0, 1]
-    by_level(ax, "Y6", "X13", [0, 1], ["Every diarist", "First listed"])
-    canonical(ax, "Y6")
-    ax.set_xlabel("Diarist coverage X13")
-    ax.set_title("Y6 Solutions led by adults", loc="left")
     ax = axes[0, 2]
     colours = {"HHC5": BLUE, "DDV6": ORANGE, "INC1": AQUA}
     by_level(ax, "Y5", "X13", [0, 1], ["Every diarist", "First listed"], colour_by=colours)
@@ -517,16 +519,15 @@ def fig_drivers(table, summary, out):
     ax.set_xlabel("Diarist coverage X13")
     ax.set_title("Y5 Strongest association (V)", loc="left")
     ax = axes[1, 0]
+    by_level(ax, "Y6", "X13", [0, 1], ["Every diarist", "First listed"])
+    canonical(ax, "Y6")
+    ax.set_xlabel("Diarist coverage X13")
+    ax.set_title("Y6 Solutions led by adults", loc="left")
+    ax = axes[1, 1]
     by_level(ax, "Y7", "X13", [0, 1], ["Every diarist", "First listed"])
     canonical(ax, "Y7")
     ax.set_xlabel("Diarist coverage X13")
     ax.set_title("Y7 Single- to multi-diarist energy", loc="left")
-    ax = axes[1, 1]
-    ks = sorted(table.X16.unique())
-    by_level(ax, "Y1", "X16", ks, [str(int(k)) for k in ks])
-    canonical(ax, "Y1")
-    ax.set_xlabel("K of the global solution X16")
-    ax.set_title("Y1 Share in the lowest-energy group", loc="left")
     ax = axes[1, 2]
     ax.scatter(table.X19, table.Y9, s=3, color=BLUE, alpha=0.5, linewidth=0, label="Belgium (Y9)")
     ax.scatter(table.X19, table.Y10, s=3, color=ORANGE, alpha=0.5, linewidth=0, label="France (Y10)")
