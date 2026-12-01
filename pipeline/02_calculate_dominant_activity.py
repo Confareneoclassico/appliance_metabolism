@@ -13,8 +13,8 @@ for col in ["Diarist_Energy_Demand_Series", "Diarist_Metabolic_Rate_Series"]:
 # code in column `activity`, as in Stages 01 and 03. Versions up to 1.0.1 used
 # `TUS_activity_code`, the code of the activity classification, which differs
 # from `activity` in every row (110 against 11 for sleep), so no code was
-# found, both rates were 0 and the dominant activity was always the main one
-# (audit of November 2026, L11). Only the metabolic columns depend on it.
+# found, both rates were 0 and the dominant activity was always the main one.
+# Only the metabolic columns depend on it.
 hetus = pd.read_csv(MAPPING_FILE)
 mr_maps = {
     "MR_infant_Watts": hetus.set_index("activity")["MR_infant_Watts"].to_dict(),

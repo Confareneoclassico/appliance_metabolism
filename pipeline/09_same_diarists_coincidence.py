@@ -14,9 +14,7 @@ comparable slots.
 Versions up to 1.0.1 counted all 144 slots in the denominator, whether or not
 two diarists had a valid code in them, never read the location, so members at
 their own workplaces with the same work code shared an activity, and counted a
-code recorded as both main and secondary activity twice (audit of November
-2026, D3). The figures quoted in the manuscript came from a vectorised version
-that was not in the repository.
+code recorded as both main and secondary activity twice.
 
 Outputs (working files, not to be shared: one row per household-day):
     same_activity_household_summary.csv

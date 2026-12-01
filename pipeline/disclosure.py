@@ -23,8 +23,8 @@ changed with HETUS_MIN_N_EXPORT (default 20), HETUS_FLAG_N (default 50) and
 HETUS_ROUND_N (default 10), but the defaults are the ones Eurostat requires for
 HETUS.
 
-The audit of November 2026 found that these rules did not hold in the files of
-version 1.0.0 (docs/PIPELINE.md Section 3.14): slot powers are whole watts, so a
+The rules did not hold in the files of version 1.0.0 (CHANGELOG.md, 1.0.1):
+slot powers are whole watts, so a
 published mean profile is a vector of integers divided by the size of its
 group, which reveals the size, and least squares on the stratum profiles
 recovers sizes even after rounding. From version 1.1.0 every cluster of fewer
@@ -198,7 +198,7 @@ def assert_sizes(table, cols, min_n=None, name="export"):
 
 def published_groups(labels, min_n=None):
     """Groups under which the household-days of a clustering solution are
-    published (Option A of the audit of November 2026).
+    published.
 
     Every cluster of fewer than `min_n` (default MIN_N_UNFLAGGED) household-days
     is reported together with the largest cluster of the solution; ties for the

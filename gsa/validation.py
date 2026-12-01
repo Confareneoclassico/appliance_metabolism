@@ -9,7 +9,7 @@ tools/collect_exports.py for the canonical run
 (mean_profiles_country_daytype.csv). Two tables are written:
 
   validation_metrics.csv  for Belgium (Synergrid S21) and France (Enedis RES1),
-                          the metrics Reviewer 1 asks for (comment 1): the
+                          three metrics of agreement: the
                           correlation of the hourly shapes, the error in the
                           hour of the daily maximum and of the evening maximum
                           (16:00 to 23:59), both circular, in hours, and the
@@ -23,7 +23,7 @@ tools/collect_exports.py for the canonical run
                           the mean daily energy (kWh) and the coincident peak
                           per household (W, maximum of the mean profile) of the
                           canonical run with the median and 5th to 95th
-                          percentile of the runs (Reviewer 2, comment 7)
+                          percentile of the runs
 """
 import argparse
 from pathlib import Path

@@ -93,9 +93,8 @@ INK, INK_2, GRID, AXIS = "#0b0b0b", "#52514e", "#e1e0d9", "#c3c2b7"
 # Rows of cluster mean profiles, written to one file at the end of the stage.
 PROFILE_EXPORT = []
 # How K was chosen in each solution, by analysis name: "knee" when
-# KneeLocator found one, "fallback" otherwise. The exports record it (audit of
-# November 2026, D6), since a fallback cannot be told apart from a knee at the
-# same K.
+# KneeLocator found one, "fallback" otherwise. The exports record it, since a
+# fallback cannot be told apart from a knee at the same K.
 K_SELECTION = {}
 
 print(f"Clustering features: "
@@ -114,7 +113,7 @@ clustering_data = pd.read_csv(PROCESSED_DIR / "prepared_clustering_data.csv")
 # ============================================================================
 
 # The codes are positions in countries.COUNTRIES, the list Stage 01 codes the
-# countries with (audit of November 2026, L1)
+# countries with
 country_map = COUNTRY_NAMES
 
 # Preserve original numeric code if needed later
@@ -465,7 +464,7 @@ def collect_cluster_profiles(data_with_clusters, energy_cols, analysis_name):
 
     Every cluster of fewer than MIN_N_UNFLAGGED household-days is reported
     together with the largest cluster of the solution (published_groups in
-    disclosure.py, Option A of the audit of November 2026), whose row gives the
+    disclosure.py), whose row gives the
     number of small clusters merged into it. Every published group then has at
     least MIN_N_UNFLAGGED household-days, so sizes are exact, and the groups of
     a solution add up to its stratum, so no small cluster can be derived by
@@ -521,8 +520,8 @@ def export_daytype_mean_profiles(data, energy_cols):
     # The 'all' rows of a country are the sum of its two day types, and the
     # 'ALL' rows the sum over countries, so the whole table is one set: if a
     # group were withheld or flagged, every other size would be rounded,
-    # including those of the ALL rows, which used to stay exact (audit of
-    # November 2026, L4). With the stratum guard of Stage 06 (check_strata)
+    # including those of the ALL rows, which up to version 1.0.1 stayed exact.
+    # With the stratum guard of Stage 06 (check_strata)
     # every group has at least MIN_N_UNFLAGGED household-days, and nothing is
     # rounded.
     profiles = protect(pd.DataFrame(rows), n_col='n', stat_cols=PROFILE_STAT_COLS,
@@ -543,7 +542,7 @@ def export_daytype_mean_profiles(data, energy_cols):
         w = profiles[(profiles['country'] == c) & (profiles['day_type'] == 'working')]
         nw = profiles[(profiles['country'] == c) & (profiles['day_type'] == 'non_working')]
         # A day type without published results is left out of the comparison
-        # and of the count of countries (audit of November 2026, L15)
+        # and of the count of countries
         if (w.empty or nw.empty or pd.isna(w['mean_profile_peak_w'].iloc[0])
                 or pd.isna(nw['mean_profile_peak_w'].iloc[0])):
             continue
@@ -596,7 +595,7 @@ def plot_daytype_small_multiples(profiles, output_dir=COUNTRY_DAYTYPE_DIR):
                 continue
             n = r['n'].iloc[0]
             # A group without a published size is titled by its size class,
-            # not n = 0 (audit of November 2026, L15)
+            # not n = 0
             ns[day_type] = f"{int(n):,}" if pd.notna(n) else str(r['n_class'].iloc[0])
             y = r[pcols].values[0].astype(float)
             if bool(r['withheld'].iloc[0]) or not np.isfinite(y).any():
@@ -694,7 +693,7 @@ def create_country_comparison_summary(country_results):
     
     # Save comparison data. The shares of working and non-working days give
     # the household-days of each day type, which the stratum guard keeps at
-    # MIN_N_UNFLAGGED or more (audit of November 2026, L5)
+    # MIN_N_UNFLAGGED or more
     assert_sizes(comparison_df, ['n_households'], name="country_comparison_summary.csv")
     comparison_df.to_csv(COUNTRY_DIR / "country_comparison_summary.csv", index=False)
     print(f"Country comparison summary saved to: {COUNTRY_DIR}/country_comparison_summary.csv")
@@ -857,7 +856,7 @@ def create_combined_analysis_summary(combined_results):
         n_clusters = data['cluster'].nunique() if 'cluster' in data.columns else 0
         
         # The largest published group: the largest cluster together with the
-        # clusters of fewer than MIN_N_UNFLAGGED household-days (Option A, as in
+        # clusters of fewer than MIN_N_UNFLAGGED household-days (as in
         # stratified_cluster_mean_profiles.csv), so its size is exact and the
         # size of the largest cluster alone, from which a small cluster could
         # be derived, is never published.
@@ -1860,7 +1859,7 @@ print(f"Remaining households for day-specific analyses: {len(clustering_data_wit
 # type as a third one) must have at least MIN_N_UNFLAGGED household-days or
 # none, since the exports below give the household-days of every country, of
 # every country and day type and of each day type over all countries, from
-# which a smaller one could be derived (audit of November 2026)
+# which a smaller one could be derived
 if "COUNTRY" in clustering_data.columns:
     check_strata(clustering_data.groupby(
         ["COUNTRY", clustering_data["day_type"].fillna("undetermined")]).size())

@@ -1,21 +1,21 @@
-"""Run the checks for the reviewers on one run and collect their results.
+"""Run the checks on the microdata on one run and collect their results.
 
 One command instead of five. It finds the processed folder of the run (from
 the bundle of the sensitivity analysis with --bundle, or given with
 --processed), stops unless that folder holds a complete run of Stages 01 to
 06, and runs on it
 
-  tools/paired_day_types.py                   Reviewer 2, comment 5
+  tools/paired_day_types.py                   the same households on both day types
   tools/paired_day_types.py --day-type ddv1   the same with the weekday rule
-  tools/driver_robustness.py --files all      Reviewer 1, comment 5
-  tools/clustering_robustness.py              Reviewer 1, comment 3
+  tools/driver_robustness.py --files all      robustness of the associations
+  tools/clustering_robustness.py              stability of the stratified solutions
 
 and then collects their tables and figures with tools/collect_exports.py
 --checks, after the tests of pipeline/disclosure.py, into one folder to zip
 and share:
 
-    python3 tools/reviewer_checks.py --bundle ~/hetus_gsa/bundle
-    python3 tools/reviewer_checks.py --processed "/path/to/processed"
+    python3 tools/microdata_checks.py --bundle ~/hetus_gsa/bundle
+    python3 tools/microdata_checks.py --processed "/path/to/processed"
                                      [--out exports_checks] [--quick]
 
 A step that fails does not stop the others, and the summary at the end lists

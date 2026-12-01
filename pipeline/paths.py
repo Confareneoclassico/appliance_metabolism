@@ -16,10 +16,9 @@ whichever directory it is run from. With the scripts in <root>/pipeline/:
 Each location can be changed with an environment variable (HETUS_DATA_DIR,
 HETUS_PROCESSED_DIR, HETUS_FIGURES_DIR, HETUS_MAPPING_FILE) or by editing the
 defaults below. A relative value is taken from the repository root, not from
-the folder a stage is run from, and ~ stands for the home folder (audit of
-November 2026, L9: relative values used to depend on the working directory,
-so run_pipeline.sh and a stage run from pipeline/ could use different
-folders).
+the folder a stage is run from, and ~ stands for the home folder (up to
+version 1.0.1 relative values depended on the working directory, so
+run_pipeline.sh and a stage run from pipeline/ could use different folders).
 The output folders are created on import, so no stage fails at the end of a
 long run because a folder is missing.
 """

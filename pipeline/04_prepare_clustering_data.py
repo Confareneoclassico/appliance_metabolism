@@ -41,7 +41,7 @@ clustering_data = household_timeseries_df[energy_columns + categorical_cols + au
 # Missing values and negative codes. The SUF code -1 (not applicable) becomes
 # NOT_APPLICABLE (-98) and every other negative code or empty cell MISSING
 # (-99), so that Stage 07 can count item non-response among the units an item
-# applies to (audit of November 2026, D5). Both are left out of the tests.
+# applies to. Both are left out of the tests.
 NOT_APPLICABLE, MISSING = -98, -99
 for col in categorical_cols + auxiliary_cols:
     x = pd.to_numeric(clustering_data[col], errors="coerce")

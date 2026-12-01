@@ -19,8 +19,7 @@ shapley_knn    Shapley effects with the nearest-neighbour given-data estimator
                follow from the Shapley weights; players may be groups of
                factors
 
-The conventions follow the earlier OT-GSA work (w2_exact, class-based weights)
-and the design note of 19 November 2026.
+The conventions follow the earlier OT-GSA work (w2_exact, class-based weights).
 """
 import math
 

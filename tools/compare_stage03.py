@@ -13,7 +13,7 @@ daily totals, which are sums of 144 rounded products and are compared to
 1e-9 Wh. With --power-only, only the identifiers and the 144 power slots of
 household_interval_timeseries.csv are compared, for a reference from a
 version whose attributes or metabolic rates differ by design (for instance
-1.0.0, before the corrections D5, D10 and L11 of the audit of November 2026).
+1.0.0, whose non-response codes and metabolic rates differ from 1.1.0).
 With --long, the long files are compared as well, if both exist.
 
 The report gives counts of differing values, with counts below 50 given as a

@@ -1,6 +1,6 @@
-"""Publication rules (disclosure.py): Option A (D1, D2), the intruder tests run
-before every export, the stratum guard of Stage 06 and the size checks of the
-summary writers (L5)."""
+"""Publication rules (disclosure.py): small clusters reported with the largest
+of their solution, the intruder tests run before every export, the stratum
+guard of Stage 06 and the size checks of the summary writers."""
 import numpy as np
 import pandas as pd
 import pytest

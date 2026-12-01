@@ -122,7 +122,7 @@ def process_household_day(household_day_data):
         if has_any_at_home:
             # Distinct dominant activities of the diarists at home, kept as the
             # diagnostic column n_unique_activities_after_dedup (they no longer
-            # enter the metabolic rate, audit of November 2026, D10)
+            # enter the metabolic rate)
             at_home_data["Diarist_Dominant_Activity_int"] = at_home_data["Diarist_Dominant_Activity"].fillna(-1).astype(int)
             deduplicated_data = at_home_data.drop_duplicates(
                 subset=["Diarist_Dominant_Activity_int"], 
@@ -145,8 +145,8 @@ def process_household_day(household_day_data):
             # the distinct dominant activities only, so three people asleep at
             # home counted as one, and then added, for each of those
             # activities, a rate for every kind of co-present household member,
-            # who is often a diarist already counted (audit of November 2026,
-            # D10). Household members who kept no diary are not counted, since
+            # who is often a diarist already counted. Household members who
+            # kept no diary are not counted, since
             # the co-presence flags cannot tell them apart from diarists.
             # ========================================================
             household_metabolic = at_home_data["Diarist_Metabolic_W"].sum(skipna=True)
@@ -380,15 +380,15 @@ print(f"Countries with missing data: {sorted(missing_countries)}")
 
 # Versions up to 1.0.1 printed here an "overall deduplication impact" of the
 # metabolic rule, next to the 61.5% same-activity figure of an unpublished
-# version of Stage 09 (audit of November 2026, L17). Stage 09 now gives the
+# version of Stage 09. Stage 09 now gives the
 # share of shared activities.
 
 def daily_totals_from_long(path, extra_cols, chunk_size=10000):
     """Daily totals of every household-day from the long file, read in
     chunks. The sums and slot counts of each chunk are added up by
     household-day after reading, so a household-day whose 144 rows fall in two
-    chunks is not split in two (audit of November 2026, D9: 10,000 is not a
-    multiple of 144, and versions up to 1.0.1 grouped each chunk on its own)."""
+    chunks is not split in two (10,000 is not a multiple of 144, and versions
+    up to 1.0.1 grouped each chunk on its own)."""
     parts, keys = [], None
     for chunk in pd.read_csv(path, chunksize=chunk_size):
         if keys is None:

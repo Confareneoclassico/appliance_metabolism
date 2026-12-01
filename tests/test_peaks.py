@@ -1,5 +1,5 @@
-"""Peak times with tied maxima and days without demand (D4), and clock times
-rounded modulo 24 hours (L13)."""
+"""Peak times with tied maxima and days without demand, and clock times
+rounded modulo 24 hours."""
 import numpy as np
 
 from peaks import CLOCK_HOURS, circular_peak_stats, clock_str, peak_weights

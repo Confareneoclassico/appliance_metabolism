@@ -4,13 +4,13 @@ associated with them (diagnostic figures, none of them in the manuscript).
 The variables are the TOP_N most associated with the global clusters, ranked
 by Cramér's V in the Stage 07 results (consolidated_chi2_stats.csv), among the
 tests that are published. Versions up to 1.0.1 used a fixed list of four
-variables that no longer matched the ranking (audit of November 2026, L16:
-COUNTRY, INC4_1, IND6_1 and HHQ5 were left out).
+variables that no longer matched the ranking (COUNTRY, INC4_1, IND6_1 and
+HHQ5 were left out).
 
 Each bar is a cluster, split by the categories of the variable, and adds up to
 100%. Versions up to 1.0.1 transposed the table before plotting, so the bars
 were categories on an axis labelled as clusters, split by cluster, and did not
-add up to 100% (audit of November 2026, D8). Clusters of fewer than
+add up to 100%. Clusters of fewer than
 MIN_N_UNFLAGGED household-days are shown together with the largest cluster
 of their solution, as in every export (disclosure.py).
 """
@@ -118,7 +118,7 @@ def visualize_driver_distribution(file_path, analysis_name, feature):
         distribution_pct.index = [f"{g} (with {len(small)} small)" if g == largest else str(g)
                                   for g in distribution_pct.index]
 
-    # Clusters on the x axis, categories stacked (no transpose, D8)
+    # Clusters on the x axis, categories stacked (no transpose)
     fig, ax = plt.subplots(figsize=(12, 7))
     distribution_pct.plot(kind='bar', stacked=True, colormap='viridis', ax=ax)
     ax.set_title(f'Distribution of {FEATURE_LABELS.get(feature, feature)} Across Clusters\n'

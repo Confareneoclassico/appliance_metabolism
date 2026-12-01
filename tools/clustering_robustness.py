@@ -1,10 +1,9 @@
-"""Stability of the stratified solutions and other clustering methods
-(Reviewer 1, comment 3).
+"""Stability of the stratified solutions and other clustering methods.
 
 Stage 05 assesses the stability of the global solution (silhouette width and
 ten half-samples, HETUS_STABILITY=1), and the sensitivity analysis varies K,
 the share of variance kept by PCA and the seed of K-means. This script adds
-the two checks the reviewer also asks for:
+two checks:
 
   the same stability measures for every stratified solution of Stage 06 (by
   day type, by country, by country and day type): silhouette width on up to

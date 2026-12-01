@@ -1,5 +1,5 @@
 """Robustness of the associations between clusters and household
-characteristics (Reviewer 1, comment 5).
+characteristics.
 
 Stage 07 tests every characteristic against the clusters of each solution
 with Pearson's chi-squared test and Cramer's V, treating household-days as

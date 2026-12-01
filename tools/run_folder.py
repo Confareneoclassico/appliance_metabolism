@@ -1,6 +1,6 @@
 """The processed folder of a run, as the tools that read it find and check it.
 
-The checks for the reviewers (paired_day_types.py, driver_robustness.py,
+The checks on the microdata (paired_day_types.py, driver_robustness.py,
 clustering_robustness.py) read the files of Stages 03 to 06 from the processed
 folder of a run. That folder is the one given with --processed, or the one the
 bundle of the sensitivity analysis was built from (--bundle, the "processed"

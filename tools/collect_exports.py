@@ -17,7 +17,7 @@ the saved console logs (several for a run made in parts) that hold only
 solution-level figures (PCA, WCSS, the number of clusters and how it was
 chosen, stability) are written to log_extract.txt; read it before sharing it.
 The logs themselves are working files and are not copied. With --checks, only
-the results of the checks for the reviewers are collected (the files of
+the results of the checks on the microdata are collected (the files of
 OPTIONAL), and any of them that is absent is listed as missing.
 """
 import argparse
@@ -59,7 +59,7 @@ EXPORTS = [
      ["n_households_working", "n_households_non_working"], None),
     (COUNTRY_DAYTYPE_DIR, "working_days_cross_country.csv", ["n_households"], None),
     (COUNTRY_DAYTYPE_DIR, "non_working_days_cross_country.csv", ["n_households"], None),
-    # checks for the revision (tools/paired_day_types.py, driver_robustness.py,
+    # checks on the microdata (tools/paired_day_types.py, driver_robustness.py,
     # clustering_robustness.py), copied when they have been run
     (COUNTRY_DAYTYPE_DIR, "paired_daytype_comparison.csv", ["n_paired_households"], None),
     (COUNTRY_DAYTYPE_DIR, "paired_daytype_comparison_ddv1.csv", ["n_paired_households"], None),
@@ -172,7 +172,7 @@ def main():
     parser.add_argument("--log", type=Path, nargs="+", default=None,
                         help="saved console logs of the run (several for a run made in parts)")
     parser.add_argument("--checks", action="store_true",
-                        help="collect only the results of the checks for the reviewers")
+                        help="collect only the results of the checks on the microdata")
     args = parser.parse_args()
     manifest = collect(args.out, args.log, checks=args.checks)
     print("\n".join(manifest))

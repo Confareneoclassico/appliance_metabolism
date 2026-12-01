@@ -1,5 +1,5 @@
-"""Stage 07: item non-response among the units an item applies to (D5), no
-continuity correction (L2), sizes of 20 to 49 given as their class (L3), and
+"""Stage 07: item non-response among the units an item applies to, no
+continuity correction, sizes of 20 to 49 given as their class, and
 tests on fewer than 50 observations withheld."""
 import importlib
 

@@ -1,8 +1,8 @@
 """Hourly benchmark profiles behind outputs Y9 to Y11 of the sensitivity
-analysis, and the shape metrics of the validation of 19 November 2026.
+analysis, and the shape metrics of the comparison with measured profiles.
 
-Values are mean loads by local clock hour (00 to 23) over all days, as built
-by build_benchmarks.py of the validation (outputs/revision/validation):
+Values are mean loads by local clock hour (00 to 23) over all days of the
+published standard load profiles:
 
 SYNERGRID_S21_BE   Synergrid synthetic load profile S21 (residential,
                    below 1.3 MWh), 2012 and 2013, 729 complete days; fractions

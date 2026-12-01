@@ -20,3 +20,6 @@ __pycache__/
 # OS/editor cruft
 .DS_Store
 *.swp
+
+# Private notes of the author, kept out of the public repository
+private/

@@ -48,9 +48,9 @@ def raw_country(n_households, rng, country="BE", sizes=(2,), messy=False):
     start:
 
     household 1: person 1 watches TV as both main and secondary activity in
-        slot 0 (L10), and both persons sleep at home in slot 1 (D10);
+        slot 0, and both persons sleep at home in slot 1;
     household 2: person 1 has the job items not applicable (-1) and person 2
-        refused them (-7) (D5); person 1 is listed first;
+        refused them (-7); person 1 is listed first;
     household 3: person 1 refused the job items (-7).
     """
     rows = []
