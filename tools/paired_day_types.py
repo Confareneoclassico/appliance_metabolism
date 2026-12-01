@@ -1,4 +1,4 @@
-"""Working and non-working days of the same households (Reviewer 2, comment 5).
+"""Working and non-working days of the same households.
 
 Stage 06 compares the household-days of each day type within a country, and
 the two samples hold different households wherever a household kept diaries

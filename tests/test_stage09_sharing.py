@@ -1,5 +1,5 @@
-"""Stage 09: shared activities at home among the diarists of a household-day
-(D3), with diarists counted as distinct persons per household-day (L14)."""
+"""Stage 09: shared activities at home among the diarists of a household-day,
+with diarists counted as distinct persons per household-day."""
 import importlib
 
 import numpy as np

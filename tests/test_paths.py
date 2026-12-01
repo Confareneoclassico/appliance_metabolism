@@ -1,5 +1,5 @@
 """A relative HETUS_* location is taken from the repository root, whichever
-folder a stage is run from (L9)."""
+folder a stage is run from."""
 import os
 import subprocess
 import sys

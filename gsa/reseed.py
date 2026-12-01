@@ -2,7 +2,7 @@
 the seeds on the model itself.
 
     python3 -m gsa.reseed --bundle BUNDLE --base RUNS --out RESEED --which seeds
-                          [--points 256 | --list 0,1,2409] [--workers W] [--threads T]
+                          [--points 256 | --list 0,1,2] [--workers W] [--threads T]
 
 Variants (--which):
 
@@ -19,7 +19,15 @@ are run. The estimator of Jansen (1999), T = mean((y_i - y'_i)^2) / (2 Var Y),
 then gives the total index of the redrawn seeds on every output (gsa.analyse,
 part seeds): for the seeds together it is the share of the variance that no
 function of the other factors can reproduce, which closes the variance budget
-of the surrogate's Shapley effects.
+(first-order effects of the other factors, their interactions, the seeds).
+
+The pairs are those of the pick-freeze estimators of total indices: each
+rerun shares all coordinates of its base point except those of the seeds, and
+the base points are the first points of the scrambled Sobol' sample, spread
+over the whole space of the other factors, so that the index averages the
+effect of the seeds, interactions included, over that space. The seeds have
+no order that the given-data estimators or a surrogate could use, which is
+why their effect is measured on the model itself.
 
 The settings come from RUNS/design.json: the bundle (its creation time and
 size), n_init, the law of the powers and the library versions must match those
@@ -104,7 +112,7 @@ def main(argv=None):
     parser.add_argument("--out", type=Path, required=True, help="folder of the reruns, one subfolder per variant")
     parser.add_argument("--which", choices=sorted(VARIANTS), required=True)
     parser.add_argument("--points", type=int, default=256, help="rerun the first N points (default 256)")
-    parser.add_argument("--list", default=None, help="rerun these points instead, e.g. 0,1,2409")
+    parser.add_argument("--list", default=None, help="rerun these points instead, e.g. 0,1,2")
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--threads", type=int, default=1, help="threads per worker")
     args = parser.parse_args(argv)

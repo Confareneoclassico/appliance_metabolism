@@ -23,7 +23,7 @@ ENERGY_COLUMNS = [f"Household_Energy_W_{i}" for i in range(144)]
 # and main activity for diarists under 15) are left out of both the test and
 # the count. Versions up to 1.0.1 merged them with the missing answers and
 # exempted job and contract type on the mistaken premise that the SUF does not
-# separate the two (audit of November 2026, D5).
+# separate the two.
 NOT_APPLICABLE, MISSING = -98, -99
 
 # List of files to process: the global solution (Stage 05) and the two
@@ -91,7 +91,7 @@ def validate_categorical_drivers(df, cat_features, file_name):
         # Perform Chi-squared test
         try:
             # No continuity correction: Yates' correction, which scipy applies
-            # to 2x2 tables, would make V inconsistent across tables (L2)
+            # to 2x2 tables, would make V inconsistent across tables
             chi2, p, dof, expected = chi2_contingency(contingency_table, correction=False)
 
             # Cramer's V effect size, using the same formula as the
@@ -132,7 +132,7 @@ def validate_categorical_drivers(df, cat_features, file_name):
                 'Effect_Strength': effect_strength,
                 'N_Clusters': contingency_table.shape[0],
                 'N_Categories': contingency_table.shape[1],
-                # Sizes from 20 to 49 are given only as their class (L3)
+                # Sizes from 20 to 49 are given only as their class
                 'N_Observations': int(n) if n >= MIN_N_UNFLAGGED else None,
                 'N_Class': size_class(n),
                 'Item_Nonresponse_Pct': nonresponse_pct,

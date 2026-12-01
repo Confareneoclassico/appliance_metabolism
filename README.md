@@ -5,15 +5,13 @@
 Reproducible pipeline that derives household electricity demand profiles at
 10-minute resolution from the Harmonised European Time-Use Survey (HETUS),
 clusters them globally, by day type, by country and by country and day type,
-and validates the clusters statistically, with a global sensitivity analysis
-of the modelling choices (`gsa/`). It underpins the manuscript
-"Activity-Associated Appliance-Load Profiles of European Households from
-Time-Use Surveys: Multi-Level Clustering, Drivers and Robustness" (first
-submitted as "Deriving Household Electricity Profiles from European Time-Use
-Surveys: A Multi-Level Clustering Approach Linking Appliance Use, Activity
-Patterns, and Sociodemographic Drivers"). `docs/PIPELINE.md` gives the full
-data-flow reference, `docs/GSA.md` the sensitivity analysis, and the
-manuscript's Data and Methods sections the methodology.
+and validates the clusters statistically, with an uncertainty and
+sensitivity analysis of the modelling choices (`gsa/`). It accompanies the
+article "Activity-Associated Appliance-Load Profiles of European Households
+from Time-Use Surveys: Multi-Level Clustering, Drivers and Robustness".
+`docs/PIPELINE.md` gives the full data-flow reference, `docs/GSA.md` the
+uncertainty and sensitivity analysis, and the article's Data and Methods
+sections the methodology.
 
 ## Quick start
 
@@ -44,22 +42,23 @@ python -m pytest tests
 ```
 
 Optional settings (environment variables): `HETUS_CLUSTER_ON_SOCIO=1` adds the
-one-hot background variables to the clustering features, as before October
-2026 (for comparison only), `HETUS_STABILITY=1` and `HETUS_STABILITY_REPS`
+one-hot background variables to the clustering features (for comparison
+only), `HETUS_STABILITY=1` and `HETUS_STABILITY_REPS`
 control the stability diagnostics of Stage 05, and `HETUS_RUN_ALL_DATA_PASS=1`
 restores the duplicate first pass of Stage 06, `HETUS_COUNTRIES` (for instance
 `BE,EE,FR`) restricts a run to some of the countries, `HETUS_DRIVER_TOP_N`
 (6) sets how many variables Stage 11 draws, and `HETUS_SAME_DAY_RULE=0` keeps
 the household-days whose members kept their diaries on different days, which
-Stage 01 otherwise leaves out (`docs/PIPELINE.md` Section 3.17). The export files follow Eurostat's
-publication rules for HETUS (`pipeline/disclosure.py`): every cluster of fewer
+Stage 01 otherwise leaves out (`docs/PIPELINE.md` Section 2.2). The export
+files follow Eurostat's publication rules for HETUS (`pipeline/disclosure.py`): every cluster of fewer
 than 50 household-days is reported together with the largest cluster of its
 solution in every file and figure, so that every published size is exact and
 none below 50 can be derived from the others; every table of group means is
 tested before it is written for means that reveal a smaller group; Stage 06
 stops if a country and day type has between 1 and 49 household-days; and
 association tests are withheld for fewer than 50 observations or item
-non-response above 50%, and flagged for non-response above 20%.
+non-response above 50%, and flagged for non-response above 20%
+(`docs/PIPELINE.md` Section 3).
 `HETUS_MIN_N_EXPORT` (20), `HETUS_FLAG_N` (50) and `HETUS_ROUND_N` (10) hold
 the thresholds, which should not be lowered for files that are shared or
 published.
@@ -72,8 +71,8 @@ row per household-day). Its `manifest.txt` lists what was copied, refused or
 missing, and `log_extract.txt` keeps the lines of the saved console log with
 solution-level figures only (PCA, WCSS, the choice of K).
 
-The global sensitivity analysis of the revision (21 modelling choices, 12
-outputs, 4,096 runs) is in `gsa/` and described in `docs/GSA.md`. It builds
+The uncertainty and sensitivity analysis (21 modelling choices, 12 outputs,
+4,096 runs) is in `gsa/` and described in `docs/GSA.md`. It builds
 its inputs from a canonical run on the machine that holds the microdata,
 checks that its model reproduces the pipeline at the values of that run, and
 collects only aggregate outputs for sharing:
@@ -88,8 +87,8 @@ python3 -m gsa.collect --runs ~/hetus_gsa/runs          # files to share
 The checks on the microdata that the sensitivity analysis cannot make (the
 same households on both day types, the drivers with households resampled, the
 stability of the stratified solutions and other clustering methods) run in one
-command, `python3 tools/reviewer_checks.py --bundle ~/hetus_gsa/bundle`
-(`docs/PIPELINE.md` Section 3.19).
+command, `python3 tools/microdata_checks.py --bundle ~/hetus_gsa/bundle`
+(`docs/PIPELINE.md` Section 4).
 
 Every stage takes its file locations from `pipeline/paths.py`, which resolves
 them from the repository root, so a stage can be run from any directory
@@ -100,9 +99,8 @@ output CSVs are written to `processed/`, with one subfolder per stratification
 level, and figures to `Figures/`. To use other folders, edit the three
 defaults in `paths.py` or set `HETUS_DATA_DIR`, `HETUS_PROCESSED_DIR` and
 `HETUS_FIGURES_DIR`; a relative value is taken from the repository root. The
-scripts carry a numeric prefix that makes the execution order explicit. Their
-internals are unchanged except for the corrections listed in
-`docs/PIPELINE.md` Section 3.
+scripts carry a numeric prefix that makes the execution order explicit, and
+`CHANGELOG.md` lists the changes between archived versions.
 
 ## Repository layout
 
@@ -117,9 +115,10 @@ internals are unchanged except for the corrections listed in
 ├── requirements.txt           Python dependencies
 ├── run_pipeline.sh            Runs Stages 01 to 11 in order
 ├── docs/
-│   ├── PIPELINE.md            Input/output contract, corrections, and the
-│   │                          file behind each claim in the manuscript
-│   └── GSA.md                 The global sensitivity analysis
+│   ├── PIPELINE.md            Input/output contract, how the stages treat the
+│   │                          data, publication rules, checks, and the file
+│   │                          behind each result of the article
+│   └── GSA.md                 The uncertainty and sensitivity analysis
 ├── pipeline/
 │   ├── paths.py                          (all input and output locations)
 │   ├── disclosure.py                     (Eurostat publication rules for the exports)
@@ -155,19 +154,21 @@ internals are unchanged except for the corrections listed in
 │   ├── figures.py, tables.py  Figures and tables of the paper and its SI
 ├── tests/                     Tests on synthetic data (python -m pytest tests)
 ├── tools/collect_exports.py   Copies the exports that may be shared
-├── tools/reviewer_checks.py   Runs the checks on the microdata in one command
+├── tools/microdata_checks.py  Runs the checks on the microdata in one command
 │                              (paired_day_types.py, driver_robustness.py,
 │                              clustering_robustness.py, run_folder.py)
+├── tools/findings_over_runs.py  Results of the article over the runs of the
+│                              sensitivity analysis (no microdata)
 ├── tools/pca_summary.py       Principal components of the global solution
 ├── tools/compare_stage03.py   Compares Stage 03 with a reference run, value by value
 ├── archive/
 │   ├── clustering_analysis_v1_2025-11-26_SUPERSEDED_BY_05.py
 │   └── statistical_validation_v1_UNPATCHED_no_cramers_v_SUPERSEDED_BY_07.py
-├── outputs/                   Aggregate results quoted in the revised
-│                              manuscript (canonical run of 20 November 2026,
-│                              checks, sensitivity analysis; no microdata,
-│                              under Eurostat's publication rules; see
-│                              outputs/README.md)
+├── outputs/                   Aggregate results behind the article
+│                              (canonical run of 20 November 2026, checks,
+│                              uncertainty and sensitivity analysis; no
+│                              microdata, under Eurostat's publication rules;
+│                              see outputs/README.md)
 ├── data/HETUS_mapped_data.csv Lookup table from activity to appliance power
 │                              and metabolic rate
 ├── data/raw/                  Raw inputs (not tracked)
@@ -178,35 +179,25 @@ internals are unchanged except for the corrections listed in
 ## Inputs not included in this repository
 
 The raw HETUS 2010 country microdata are Eurostat Scientific Use Files under
-restricted access and are not included. The run behind the manuscript used the
-release of November 2020. The lookup table from activity to appliance power and
+restricted access and are not included. The results in `outputs/` come from
+the release of November 2020. The lookup table from activity to appliance power and
 metabolic rate, `data/HETUS_mapped_data.csv`, is the author's own and is
 included (`docs/PIPELINE.md` Section 0 describes its columns). `docs/PIPELINE.md`
 Section 0 lists the expected file names.
 
-## Corrections and open items
+## Versions
 
-`docs/PIPELINE.md` Section 3 describes each correction made to the scripts.
-The October 2026 corrections (column names aligned across national files,
-the kind-of-day variable `DDV7` used for the day type, daily energy expressed
-in Wh rather than as a sum of W, times of day counted from the 04:00 start of
-the HETUS diary day, and clustering on the power profiles only) are all in
-the run of 14 October 2026, which the first submission of the manuscript
-quotes, and in every later run. Section 5 of the same file lists the output
-behind every quantitative claim of the revised manuscript.
-
-Version 1.0.1 withdrew `outputs/stratified_cluster_mean_profiles.csv`, two
-columns of `outputs/country_daytype_combined_summary.csv` and the stratified
-rows of `outputs/consolidated_circular_stats.csv` of that run, from which the
-sizes of small clusters could be derived (`CHANGELOG.md`, `docs/PIPELINE.md`
-Section 3.14).
-The issues found by the audit of November 2026 are corrected in version
-1.1.0 (`docs/PIPELINE.md` Section 3.15, `CHANGELOG.md`), each with a test in
-`tests/`. From that version, `outputs/` holds the results of the corrected
-pipeline on the microdata (the canonical run of 20 November 2026), the checks
-for the revision and the outputs of the sensitivity analysis, which the
-revised manuscript quotes; the results of the run of 14 October 2026 remain in
-versions 1.0.0 and 1.0.1 of the archive.
+`CHANGELOG.md` lists the changes between archived versions. Version 1.0.1
+withdrew `outputs/stratified_cluster_mean_profiles.csv`, two columns of
+`outputs/country_daytype_combined_summary.csv` and the stratified rows of
+`outputs/consolidated_circular_stats.csv` of the run of 14 October 2026, from
+which the sizes of small clusters could be derived. Version 1.1.0 corrects the
+issues listed under 1.0.1, each with a test in `tests/`, and `outputs/` holds
+the results of the corrected pipeline on the microdata (the canonical run of
+20 November 2026), the checks on the microdata and the outputs of the
+uncertainty and sensitivity analysis; the results of the run of 14 October
+2026 remain in versions 1.0.0 and 1.0.1 of the archive. Section 6 of
+`docs/PIPELINE.md` gives the file behind each result of the article.
 
 ## License
 
@@ -219,7 +210,7 @@ remain subject to Eurostat's conditions of access.
 
 ## Citation
 
-If you use this pipeline, please cite the accompanying manuscript (full
+If you use this pipeline, please cite the accompanying article (full
 citation to be added on publication), the archived version of this
 repository on Zenodo (all versions: https://doi.org/10.5281/zenodo.23412741;
 version 1.0.0: https://doi.org/10.5281/zenodo.23412742; version 1.0.1:
@@ -232,4 +223,4 @@ release of November 2020.
 The results in `outputs/` are based on data from Eurostat, Harmonised European
 Time Use Surveys (HETUS), 2010 wave, scientific use files, release of November
 2020. The responsibility for all conclusions drawn from the data lies entirely
-with the authors.
+with the author.

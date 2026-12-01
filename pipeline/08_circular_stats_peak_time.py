@@ -44,8 +44,8 @@ CIRCULAR_STAT_COLS = ['n_zero_demand', 'circular_mean_time',
 def circular_statistics_summary(df, energy_cols, file_name):
     """Circular mean and standard deviation of the daily peak time for each
     published group of a solution. Ties at the daily maximum share the weight
-    of their household-day and days without demand are left out (peaks.py,
-    audit defect D4)."""
+    of their household-day and days without demand are left out
+    (peaks.py)."""
     print(f"\n--- Circular Statistics Summary for: {file_name} ---")
     groups, small, largest = published_groups(df['cluster'])
     energy = df[energy_cols].to_numpy(dtype=float)

@@ -1,5 +1,4 @@
-"""Factors and sample of the sensitivity analysis (design note of 19 November
-2026, Table 3).
+"""Factors and sample of the sensitivity analysis (docs/GSA.md, Section 4).
 
 Every run is one point of a scrambled Sobol' sequence over the unit cube.
 Each factor has its own coordinate, the two group factors (appliance powers
@@ -21,8 +20,8 @@ import numpy as np
 from scipy.stats import qmc
 
 # The 16 activities at 5 W other than radio (831), in X6. 422 (help in
-# employment and farming) and 424 (other childcare as help) draw 0 W from the
-# check of the codes of November 2026 (docs/PIPELINE.md Section 3.17, K4)
+# employment and farming) and 424 (other childcare as help) draw 0 W, like paid
+# work and childcare (docs/PIPELINE.md, Section 0)
 FIVE_WATT = [31, 39, 329, 333, 351, 352, 353, 359, 363, 421, 513, 514, 529, 619, 719, 732]
 
 # Appliance items of the household questionnaire used by the ownership factor

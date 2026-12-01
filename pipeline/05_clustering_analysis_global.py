@@ -149,8 +149,8 @@ clustering_data["cluster"] = kmeans.fit_predict(X_pca)
 
 print(f"Clustering completed with {optimal_k} clusters.")
 
-# Groups under which the clusters are published (disclosure.py, Option A of the
-# audit of November 2026): a cluster of fewer than MIN_N_UNFLAGGED
+# Groups under which the clusters are published (disclosure.py): a cluster of
+# fewer than MIN_N_UNFLAGGED
 # household-days is reported together with the largest cluster in every export
 # and figure, so that no published size is below MIN_N_UNFLAGGED and none can
 # be derived from the total. In the run of 14 October 2026 the smallest global
@@ -670,7 +670,7 @@ def style_profile_axes(ax, tick_size):
 # Single panel with all clusters (the figure used in the article)
 fig, ax = plt.subplots(figsize=(10, 6))
 # Every published group has at least MIN_N_UNFLAGGED household-days, so its
-# size is given exactly (audit of November 2026, L6 and Option A)
+# size is given exactly
 for k in pub_ids:
     ax.plot(time_points, mean_profiles[k], color=SERIES_COLOURS[k % 8],
             linestyle="-" if k < 8 else "--", linewidth=2.0,

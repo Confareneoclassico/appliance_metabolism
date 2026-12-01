@@ -1,8 +1,8 @@
 """Stages 01 to 04 run on a small synthetic raw file: country codes from the
-file name (L1), a code recorded as main and secondary activity counted once
-(L10), metabolic rates looked up by activity code (L11), not applicable kept
-apart from non-response (D5), daily totals by household-day (D9) and the
-household metabolic rate summed over persons (D10)."""
+file name, a code recorded as main and secondary activity counted once,
+metabolic rates looked up by activity code, not applicable kept apart from
+non-response, daily totals by household-day and the household metabolic rate
+summed over persons."""
 import numpy as np
 import pandas as pd
 import pytest
@@ -10,7 +10,7 @@ import pytest
 from conftest import ROOT, run_stage
 from synthetic import write_raw
 
-N_HOUSEHOLDS = 80          # 80 household-days x 144 slots > 10,000 rows (D9)
+N_HOUSEHOLDS = 80          # 80 household-days x 144 slots > 10,000 rows (chunks)
 MAPPING = pd.read_csv(ROOT / "data" / "HETUS_mapped_data.csv")
 POWER = MAPPING.set_index("activity")["Appliance_Power_Watts"].to_dict()
 MR_ADULT = MAPPING.set_index("activity")["MR_adult_Watts"].to_dict()

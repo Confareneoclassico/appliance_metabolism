@@ -109,8 +109,8 @@ def test_baseline_powers_are_those_of_the_mapping():
 
 
 def test_light_use_of_outdoor_activities():
-    # Outdoor activities need no light; 342 and 343 were swapped until
-    # November 2026 (docs/PIPELINE.md Section 3.17, K7)
+    # Outdoor activities need no light; 342 and 343 were swapped up to
+    # version 1.0.1
     light = MAPPING.set_index("activity")["Light_use"]
     assert (light[[322, 341, 342, 344, 349]] == 0).all() and light[343] == 1
     assert int((light == 1).sum()) == 81

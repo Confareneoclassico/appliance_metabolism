@@ -4,7 +4,7 @@ Diarists are counted as distinct persons (HID, PID) within each household-day
 (HID, DIARY). Versions up to 1.0.1 counted PID without HID, although PID is
 the person number within the household (BE_1 is the first person of every
 Belgian household), and counted the diarists of a household over both diary
-days (audit of November 2026, L14).
+days.
 
 The console and the figures follow the publication rules (disclosure.py): the
 largest numbers of diarists are pooled into one class so that every class

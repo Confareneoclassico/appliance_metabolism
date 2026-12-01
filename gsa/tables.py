@@ -654,7 +654,7 @@ def table_validation(results):
         body += "\\addlinespace\n"
     body += "\\bottomrule\n"
     return wrap(body, "Agreement of the modelled hourly profile of all days with the measured standard "
-                "load profiles, in the metrics of Reviewer 1: the canonical run and the 4{,}096 runs. "
+                "load profiles: the canonical run and the 4{,}096 runs. "
                 "Hour errors are circular, model less measurement (both measured profiles peak at 19:00), "
                 "and the evening maximum is the largest hourly value from 16:00. The normalised RMSE is "
                 "the root-mean-square difference of the hourly profiles scaled to a daily sum of one, over "

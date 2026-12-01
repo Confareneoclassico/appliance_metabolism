@@ -1,4 +1,4 @@
-"""The checks for the reviewers (tools/reviewer_checks.py and the four scripts
+"""The checks on the microdata (tools/microdata_checks.py and the four scripts
 it runs) on a synthetic run of Stages 01 to 07 in which most households keep
 diaries on a weekday and a weekend day, run as a user runs them:
 
@@ -57,7 +57,7 @@ def two_day_run(tmp_path_factory):
 def checks(two_day_run):
     base, dirs = two_day_run
     out = base / "exports_checks"
-    done = tool("reviewer_checks.py", "--processed", dirs["HETUS_PROCESSED_DIR"], "--out", out, "--quick",
+    done = tool("microdata_checks.py", "--processed", dirs["HETUS_PROCESSED_DIR"], "--out", out, "--quick",
                 env={"HETUS_FIGURES_DIR": str(dirs["HETUS_FIGURES_DIR"]), "HETUS_PROCESSED_DIR": ""})
     assert done.returncode == 0, done.stdout[-3000:] + done.stderr[-3000:]
     return base, dirs, out, done
@@ -103,7 +103,7 @@ def test_bundle_gives_the_folder(two_day_run, tmp_path):
     sys.path.insert(0, str(TOOLS))
     from run_folder import resolve
     assert resolve(bundle=tmp_path) == dirs["HETUS_PROCESSED_DIR"].resolve()
-    done = tool("reviewer_checks.py", "--bundle", tmp_path / "nowhere")
+    done = tool("microdata_checks.py", "--bundle", tmp_path / "nowhere")
     assert done.returncode == 2 and "meta.json not found" in done.stderr
 
 
@@ -114,7 +114,7 @@ def test_folder_without_solutions_stops_cleanly(two_day_run, tmp_path):
     for name in ("household_interval_timeseries.csv", "person_daily_metabolic_totals.csv"):
         (partial / name).write_bytes((dirs["HETUS_PROCESSED_DIR"] / name).read_bytes())
     for script, args in (("driver_robustness.py", ["--files", "all"]), ("clustering_robustness.py", []),
-                         ("reviewer_checks.py", ["--out", tmp_path / "out"])):
+                         ("microdata_checks.py", ["--out", tmp_path / "out"])):
         done = tool(script, "--processed", partial, *args)
         assert done.returncode == 2, script
         assert "does not hold a complete run" in done.stderr and "Traceback" not in done.stderr, script

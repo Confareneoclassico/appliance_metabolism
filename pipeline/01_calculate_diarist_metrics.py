@@ -9,7 +9,7 @@ from countries import COUNTRIES, CODE
 # Variables whose negative codes are recoded below (all but -1 become missing).
 # The labels are descriptive only and follow the variable list of the
 # scientific use files (Annex 2); versions up to 1.0.1 named DDV1 Gender,
-# DDV3 Age group and DDV6 Education level (audit of November 2026, L12), and
+# DDV3 Age group and DDV6 Education level, and
 # 1.1.0 before the check of the codes named DDV6 "worked or studied" and HHC3
 # and HHC4 infants and children. DDV7 and IND44 are not listed: their
 # negative codes are left for Stage 04.
@@ -222,8 +222,8 @@ def process_chunk(chunk):
                     current_mr = current_mr_map.get(primary_activity_code, 0)
                 
                 # A code recorded as both main and secondary activity counts
-                # once, as in the household rule of Stage 03 (audit of November
-                # 2026, L10: it used to count twice in this per-diarist series)
+                # once, as in the household rule of Stage 03 (versions up to
+                # 1.0.1 counted it twice in this per-diarist series)
                 if (pd.notna(secondary_activity_code) and secondary_activity_code in activity_power_map
                         and secondary_activity_code != primary_activity_code):
                     current_energy += activity_power_map[secondary_activity_code]
@@ -260,7 +260,7 @@ def countries_to_load():
 def process_data_in_chunks():
     countries = countries_to_load()
     # A missing file stops the run rather than being skipped, so that a run
-    # cannot silently leave a country out (audit of November 2026, L1)
+    # cannot silently leave a country out
     missing = [c for c in countries if not (RAW_DIR / f"{c}.csv").is_file()]
     if missing:
         raise FileNotFoundError(
@@ -297,9 +297,9 @@ def process_data_in_chunks():
     combined_df = combined_df.copy()
     # Whole-column assignment so that the dtype can change from string to int
     # (required by pandas 3). The code of a country is its position in
-    # countries.COUNTRIES, whichever files are read (audit of November 2026,
-    # L1: versions up to 1.0.1 used pd.factorize, so codes followed the order
-    # of the files actually loaded, while Stage 06 named them from the full list).
+    # countries.COUNTRIES, whichever files are read (versions up to 1.0.1 used
+    # pd.factorize, so codes followed the order of the files actually loaded,
+    # while Stage 06 named them from the full list).
     combined_df['COUNTRY'] = combined_df['COUNTRY'].map(CODE).astype(int)
     # The month itself is kept for the same-day rule before DDV3 is recoded
     # to quarters (Germany delivers months grouped in quarters already)
@@ -312,8 +312,8 @@ def process_data_in_chunks():
     # Negative codes are missing answers, except -1, which the scientific use
     # files use for "not applicable" (job items for people without a job,
     # education and main activity for diarists under 15). It is kept so that
-    # Stage 07 counts item non-response among the units an item applies to
-    # (audit of November 2026, D5); Stage 04 recodes it to -98.
+    # Stage 07 counts item non-response among the units an item applies to;
+    # Stage 04 recodes it to -98.
     for col in SOCIO_LABELS.keys():
         if col in combined_df.columns and pd.api.types.is_numeric_dtype(combined_df[col]):
             combined_df.loc[(combined_df[col] < 0) & (combined_df[col] != -1), col] = np.nan

@@ -4,8 +4,8 @@ statistics.
 Activity-based power is piecewise constant, so the daily maximum of a
 household-day is often reached in several slots, contiguous or not. Versions
 up to 1.0.1 took the first of them (idxmax, argmax), which moved peak times
-towards the start of each plateau and towards the morning (audit of November
-2026, defect D4). Here the unit weight of each household-day is shared equally
+towards the start of each plateau and towards the morning. Here the unit
+weight of each household-day is shared equally
 among the slots at its maximum, and household-days without any demand, which
 have no peak, get no weight (they used to enter at 04:00).
 

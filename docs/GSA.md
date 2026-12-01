@@ -1,13 +1,14 @@
-# Global sensitivity analysis
+# Uncertainty and sensitivity analysis
 
-The sensitivity analysis asks how much each modelling choice of the pipeline
-moves the results that the manuscript reports. It answers comments R1.1 to
-R1.6 and R2.1 to R2.6 of the review of the manuscript (major revision
-ENB-D-26-09048), and its design is that of the note of 19 November 2026
-(Section 4 of `2026.11.19_validation_and_gsa_design`): 21 factors, 11 outputs,
-1,024 runs of a scrambled Sobol' sequence, and three families of indices
-(first-order Sobol' indices, Shapley effects and optimal-transport indices)
-computed from the same runs. This document describes the code in `gsa/`.
+The analysis asks how much each modelling choice of the pipeline moves the
+results that the accompanying article reports. Its design has 21 factors and
+12 outputs (Section 4), and 4,096 runs of a scrambled Sobol' sequence. The
+uncertainty analysis describes the distribution of every output over the
+runs; the sensitivity analysis attributes it to the factors with first-order
+Sobol' indices and optimal-transport indices computed from the runs, total
+indices from a surrogate of the model, and the total index of the seeds from
+reruns with the seeds redrawn (Section 8). This document describes
+the code in `gsa/`.
 
 The model of one run repeats the pipeline from the activity codes onwards:
 the household power of every household-day and slot (Stage 03), with the
@@ -23,8 +24,7 @@ pipeline, which `gsa.check` verifies on the run the inputs come from.
 
 The commands below run on the machine that holds the microdata, from the root
 of the repository, after a complete canonical run of the pipeline (version
-1.1.0 with the changes of Section 3.17 of `docs/PIPELINE.md`, and
-`HETUS_CLUSTER_ON_SOCIO` unset). The folder `~/hetus_gsa` is an example.
+1.1.0, with `HETUS_CLUSTER_ON_SOCIO` unset). The folder `~/hetus_gsa` is an example.
 
 ```bash
 # 1. Inputs of the model, built from the processed files and the raw files
@@ -39,11 +39,11 @@ python3 -m gsa.check --bundle ~/hetus_gsa/bundle --threads 8
 python3 -m gsa.run --bundle ~/hetus_gsa/bundle --runs ~/hetus_gsa/runs --first 4 --workers 1 --threads 8
 python3 -m gsa.run --bundle ~/hetus_gsa/bundle --runs ~/hetus_gsa/runs --first 12 --workers 4 --threads 2
 
-# 4. The 4,096 runs of the paper (2^12 points) with the faster setting; an
+# 4. The 4,096 runs of the article (2^12 points) with the faster setting; an
 #    interrupted run resumes, and the sample can be grown in steps (--m 10,
 #    11, 12), since the first 2^m points of the sequence do not change.
 #    Optional: 256 runs with the powers uniform in watts, a check of the law of
-#    the powers that the final analysis no longer uses (Section 8)
+#    the powers that the article does not use (Section 8)
 python3 -m gsa.run --bundle ~/hetus_gsa/bundle --runs ~/hetus_gsa/runs --m 12 --workers 4 --threads 2
 python3 -m gsa.run --bundle ~/hetus_gsa/bundle --runs ~/hetus_gsa/runs_uniform --m 8 \
     --uniform-in-watts --workers 4 --threads 2      # optional
@@ -56,7 +56,7 @@ python3 -m gsa.collect --runs ~/hetus_gsa/runs_uniform --out ~/hetus_gsa/share_u
 #    the K-means seed alone redrawn, after three points rerun unchanged (the
 #    check that the model gives the same outputs); then their shares
 python3 -m gsa.reseed --bundle ~/hetus_gsa/bundle --base ~/hetus_gsa/runs --out ~/hetus_gsa/reseed \
-    --which same --list 0,1,2409 --workers 3 --threads 2
+    --which same --list 0,1,2 --workers 3 --threads 2
 python3 -m gsa.reseed --bundle ~/hetus_gsa/bundle --base ~/hetus_gsa/runs --out ~/hetus_gsa/reseed \
     --which seeds --points 256 --workers 4 --threads 2
 python3 -m gsa.reseed --bundle ~/hetus_gsa/bundle --base ~/hetus_gsa/runs --out ~/hetus_gsa/reseed \
@@ -177,7 +177,7 @@ household-day without other demand has no peak, as in the pipeline.
 | X13 | Diarist coverage | all; first-listed | all |
 | X14 | Day type | `DDV7`, then `DDV1`; `DDV1` only | `DDV7`, then `DDV1` |
 | X15 | Survey weight | none; `WGHT1` of the first-listed diarist; mean `WGHT1` | none |
-| X16 | K of the global solution | 6 to 12 | knee (8 in the run of 20 November 2026; 9 before the same-day rule) |
+| X16 | K of the global solution | 6 to 12 | knee (8 in the canonical run) |
 | X17 | K of the stratified solutions | 3 to 8 | knee, or 4 |
 | X18 | Share of variance kept by PCA | 0.80 to 0.99 | 0.95 |
 | X19 | Lighting | 0 to 150 W per household while lit in darkness | 0 |
@@ -208,8 +208,8 @@ X8 as two groups).
 The global groups are those under which the pipeline publishes the clusters
 (every cluster of fewer than 50 household-days with the largest), the tests
 are those Stage 07 publishes (at least 50 valid answers and item non-response
-of at most 50%), and the shapes of Y9 to Y11 are those of the validation of 19
-November 2026 (`gsa/benchmarks.py`: hourly means, minimum removed, sum one),
+of at most 50%), and the shapes of Y9 to Y11 are those of `gsa/benchmarks.py`
+(hourly means, minimum removed, sum one),
 over the household-days whose day type is known, as the profiles of Stage 06.
 
 ## 5. What can be shared
@@ -258,7 +258,7 @@ On the microdata (191,740 household-days, an eight-core laptop of 2026),
 per run with four workers of two threads (24 seconds in each worker) and 13
 seconds with one worker of eight threads, so 1,024 runs should take about 2
 hours with 10 starts and about twice as long with the default 20. The 4,096
-runs of the paper took a median of 40 seconds per run with 20 starts. On a random
+runs of the article took a median of 40 seconds per run with 20 starts. On a random
 bundle of the same size a run needed about 1.5 GB of memory, K-means taking
 nine tenths of the time; the memory of each worker sets how many can run
 together. Fewer starts make the partitions depend more on the seed X21,
@@ -287,7 +287,7 @@ can share the work; with one thread each (`OMP_NUM_THREADS=1`) the whole
 analysis takes about two hours on two cores, most of it in brackets and
 totals.
 The part uniform needs `--uniform` with the share of the optional runs with
-powers uniform in watts; the paper no longer reports it, since the law of the
+powers uniform in watts; the article does not report it, since the law of the
 powers is log-uniform: a power is uncertain by a factor rather than by a fixed
 number of watts.
 

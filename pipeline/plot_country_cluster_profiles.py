@@ -15,8 +15,7 @@ clusters are included in the largest. Rows that an older export flags (20 to
 49 household-days) are drawn dashed and withheld rows are not drawn.
 
 The first eight size ranks have their own colour, in a fixed order; ranks from
-the ninth on are drawn in grey, so no colour is reused (audit of November 2026,
-L8: the lists used to have eight entries while K can reach 10).
+the ninth on are drawn in grey, so no colour is reused (K can reach 10).
 
 The script needs only the export file, not the HETUS microdata, so the figure
 can be redrawn and checked by anyone who has the aggregate outputs.

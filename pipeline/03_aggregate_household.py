@@ -9,7 +9,7 @@ has one row per household-day and slot and one column per activity code, with
 a 1 where the code is in use at home, and w holds the appliance powers of the
 mapping table, so that other powers (the sensitivity analysis) need only
 another w. The metabolic rate is the sum of the rates of the diarists at home,
-from the series of Stage 01 (audit of November 2026, D10), and the
+from the series of Stage 01, and the
 person-level attributes are those of the first-listed diarist.
 
 Versions up to 1.1.0 computed the same quantities with a loop over

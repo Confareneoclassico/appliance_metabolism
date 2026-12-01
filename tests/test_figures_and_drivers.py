@@ -1,6 +1,6 @@
-"""Country cluster figure with up to ten clusters (L8) and the merged groups of
-Option A, and the driver figures of Stage 11: clusters on the x axis with bars
-that add up to 100% (D8), variables from the Stage 07 ranking (L16)."""
+"""Country cluster figure with up to ten clusters and the merged groups of the
+publication rules, and the driver figures of Stage 11: clusters on the x axis
+with bars that add up to 100%, variables from the Stage 07 ranking."""
 import importlib
 
 import numpy as np
