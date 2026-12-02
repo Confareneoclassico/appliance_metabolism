@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 (7 December 2026)
+## 1.1.0 (9 December 2026)
 
 The version behind the article "Activity-Associated Appliance-Load Profiles of
 European Households from Time-Use Surveys: Multi-Level Clustering, Drivers and
